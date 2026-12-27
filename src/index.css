@@ -126,5 +126,50 @@
     }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-cards-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.app-cards-track {
+  scrollbar-width: none;
+}
+
+.app-cards-track::-webkit-scrollbar {
+  display: none;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.actions-reveal {
+  opacity: 0;
+}
+
+.group:hover .actions-reveal,
+.group:focus-within .actions-reveal {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .actions-reveal {
+    opacity: 1;
+  }
 }
